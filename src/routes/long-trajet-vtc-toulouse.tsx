@@ -125,6 +125,21 @@ function LongJourneyPage() {
             </div>
           </div>
         </section>
+        <figure className="mx-auto max-w-5xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+          <img
+            src="/chauffeur-prive-longue-distance-toulouse-carcassonne-ford-mondeo-vignale.webp"
+            alt="Ford Mondeo Vignale gris foncé d'EDEN DRIVE VTC devant la Cité de Carcassonne, trajet longue distance depuis Toulouse"
+            title="Chauffeur privé longue distance Toulouse – Carcassonne – EDEN DRIVE VTC"
+            width={1920}
+            height={1072}
+            loading="eager"
+            fetchPriority="high"
+            className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
+          />
+          <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+            Trajet longue distance en berline avec chauffeur privé, au départ de Toulouse
+          </figcaption>
+        </figure>
         <Band title="Votre chauffeur privé pour les longues distances" narrow>
           <p>Un long trajet en VTC, c'est d'abord la tranquillité. Pas de correspondance, pas de gare bondée, pas de conduite fatigante après une journée chargée. Vous montez à bord, vous vous installez, et votre chauffeur s'occupe du reste.</p>
           <p>EDEN DRIVE VTC assure des trajets interville et longue distance depuis Toulouse vers toute la France : Occitanie, Nouvelle-Aquitaine, Provence, région parisienne, et au-delà. Que ce soit pour un déplacement professionnel, un rendez-vous familial, un déménagement léger ou un simple aller-retour, votre chauffeur vous conduit porte à porte, à l'heure exacte que vous avez choisie.</p>
