@@ -152,6 +152,20 @@ function Page() {
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
       <Hero />
+      <figure className="mx-auto max-w-5xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+        <img
+          src="/chauffeur-prive-deplacement-professionnel-toulouse-entreprise.webp"
+          alt="Ford Mondeo Vignale d'EDEN DRIVE VTC garée devant le siège d'une entreprise, chauffeur privé pour vos déplacements professionnels à Toulouse"
+          title="Chauffeur privé déplacement professionnel Toulouse – EDEN DRIVE VTC"
+          width={1600}
+          height={893}
+          fetchPriority="high"
+          className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
+        />
+        <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+          Rendez-vous d'affaires, réunions, séminaires : votre chauffeur privé vous attend devant l'entrée
+        </figcaption>
+      </figure>
       <Usages />
       <WhyUs />
       <Partner />
