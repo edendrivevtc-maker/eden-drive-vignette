@@ -147,6 +147,20 @@ function Page() {
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
       <Hero />
+      <figure className="mx-auto max-w-5xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+        <img
+          src="/chauffeur-prive-vtc-gare-matabiau-toulouse.webp"
+          alt="Ford Mondeo Vignale d'EDEN DRIVE VTC garée devant la gare Matabiau de Toulouse, chauffeur privé pour vos trajets depuis et vers la gare"
+          title="Chauffeur privé VTC gare Matabiau Toulouse – EDEN DRIVE VTC"
+          width={1600}
+          height={1073}
+          fetchPriority="high"
+          className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
+        />
+        <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+          Votre chauffeur privé vous attend à la gare Matabiau, à l'arrivée comme au départ de votre train
+        </figcaption>
+      </figure>
       <Intro />
       <Advantages />
       <Destinations />
