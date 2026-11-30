@@ -165,6 +165,21 @@ function Page() {
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
       <Hero />
+      <figure className="mx-auto max-w-5xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+        <img
+          src="/chauffeur-prive-toulouse-aeroport-blagnac-ford-mondeo.webp"
+          alt="Ford Mondeo Vignale gris foncé d'EDEN DRIVE VTC, chauffeur privé devant l'aéroport de Toulouse-Blagnac"
+          title="Chauffeur privé VTC à l'aéroport Toulouse-Blagnac – EDEN DRIVE VTC"
+          width={1920}
+          height={1072}
+          loading="eager"
+          fetchPriority="high"
+          className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
+        />
+        <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+          Transfert aéroport Toulouse-Blagnac en berline avec chauffeur privé
+        </figcaption>
+      </figure>
       <Advantages />
       <HowItWorks />
       <HotelTransfers />

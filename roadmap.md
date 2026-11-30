@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Photo Ford Mondeo Vignale ajoutée en tête de la page aéroport (figure + figcaption, alt/title/width/height exacts, eager + fetchpriority high) ; servie depuis public/ en chemin racine, 32 tests et build OK, aucune publication
 - [x] Audit des textes et FAQ des 10 pages : seules les FAQ Aéroport et Pro citaient Mercedes ; remplacées par Ford Mondeo gris anthracite et intérieur cuir noir ; HTML, données FAQ et accordéons vérifiés, sans publication.
 - [x] Serve the three comfort photos from public JPG paths; desktop/mobile loading and unchanged alt text verified; publication ready to request.
 - [x] Hôtels intégrés à la page aéroport et VIP à la page événementielle ; textes exacts, 4 FAQ et metadata mis à jour ; seuls 2 liens accueil ajoutés ; HTML/JSON-LD, liens et affichage 390/587/1280 px vérifiés, aucune nouvelle page ni publication
