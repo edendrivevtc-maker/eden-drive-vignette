@@ -24,7 +24,6 @@ import {
 import { BookingFormSection } from "@/components/booking-form";
 import { GoogleReviewsRating, GoogleReviewsCount } from "@/components/google-reviews-stats";
 import { googleReviewsQueryOptions } from "@/lib/google-reviews.query";
-import heroCar from "@/assets/hero-car.jpg";
 import { FaqSection, buildFaqJsonLd, type FaqItem } from "@/components/faq-section";
 
 const FAQ: FaqItem[] = [
@@ -303,12 +302,13 @@ function Hero() {
   return (
     <section id="top" className="relative isolate min-h-[100svh] w-full overflow-hidden">
       <img
-        src={heroCar}
-        alt="Berline noire premium EDEN DRIVE VTC devant un hôtel de luxe"
+        src="/chauffeur-prive-toulouse-aeroport-blagnac-ford-mondeo-vignale.webp"
+        alt="Ford Mondeo Vignale gris foncé d'EDEN DRIVE VTC, chauffeur privé à Toulouse"
         width={1920}
-        height={1280}
+        height={1072}
+        loading="eager"
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
       />
       <div
         className="absolute inset-0"
