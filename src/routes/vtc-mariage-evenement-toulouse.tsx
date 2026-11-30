@@ -104,6 +104,21 @@ function EventPage() {
           </div>
         </section>
 
+        <figure className="mx-auto max-w-5xl px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+          <img
+            src="/chauffeur-prive-soiree-zenith-toulouse-evenement.webp"
+            alt="Ford Mondeo Vignale d'EDEN DRIVE VTC garée de nuit devant le Zénith de Toulouse, chauffeur privé pour votre soirée et votre événement"
+            title="Chauffeur privé soirée Zénith Toulouse – Événement – EDEN DRIVE VTC"
+            width={1600}
+            height={893}
+            fetchPriority="high"
+            className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
+          />
+          <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+            Soirée au Zénith de Toulouse : votre chauffeur privé vous dépose et vous ramène après l'événement
+          </figcaption>
+        </figure>
+
         <Band title="Votre arrivée mérite l'exception" narrow>{intro.map(text => <p key={text}>{text}</p>)}</Band>
         <Band title="Nos prestations événementielles"><Cards items={uses} icons={[Heart, Users, Gift, Sparkles, Briefcase, ShieldCheck]} /></Band>
         <Band title="Service VIP — protocole et discrétion absolue" narrow>
