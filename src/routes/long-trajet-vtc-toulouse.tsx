@@ -137,7 +137,7 @@ function LongJourneyPage() {
             className="h-auto w-full rounded-2xl border border-border/60 object-cover shadow-xl"
           />
           <figcaption className="mt-4 text-center text-sm text-muted-foreground">
-            Trajet longue distance en berline avec chauffeur privé, au départ de Toulouse
+            Découvrez la cité de Carcassonne au départ de Toulouse
           </figcaption>
         </figure>
         <Band title="Votre chauffeur privé pour les longues distances" narrow>
