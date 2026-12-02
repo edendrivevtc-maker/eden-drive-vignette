@@ -64,14 +64,20 @@ export function isNightRate(datetime: string): boolean {
   return isFrenchHoliday(year, month, day);
 }
 
+/** Longs trajets : à partir de LONG_TRIP_THRESHOLD_KM (inclus), tarif unique au km, sans tarif de nuit. */
+export const LONG_TRIP_THRESHOLD_KM = 50;
+export const LONG_TRIP_RATE_PER_KM = 2.2;
+
 export function computePrice(
   distanceKm: number,
   datetime: string,
   tolls: number,
   pax?: string | number,
 ): Estimate {
-  const night = isNightRate(datetime);
-  const rate = night ? 3 : 2.2;
+  const longTrip = distanceKm >= LONG_TRIP_THRESHOLD_KM;
+  // Long trajet : ni heure, ni dimanche, ni jour férié n'influencent le prix.
+  const night = !longTrip && isNightRate(datetime);
+  const rate = longTrip ? LONG_TRIP_RATE_PER_KM : night ? 3 : 2.2;
   const raw = distanceKm * rate;
   const paxCount = Number(pax);
   const paxSurcharge = Number.isFinite(paxCount) && paxCount > 4 ? 20 : 0;

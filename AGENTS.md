@@ -17,3 +17,4 @@
 - The disposal leaf page uses route-local direct contact instead of the shared booking form; keep booking and email modules unchanged for other pages.
 - The event leaf page uses route-local direct contacts matching the disposal page and the existing isolated reviews/footer; preserve a reservation anchor for footer links and leave shared booking/email modules unchanged.
 - Serve the comfort gallery photos from public/ with root-relative JPG paths because the external custom-domain hosting does not serve Lovable asset proxy paths.
+- All ride pricing goes through computePrice in src/lib/estimate.server.ts, with rates and thresholds as exported constants, so every display, email and PDF shows the same price.

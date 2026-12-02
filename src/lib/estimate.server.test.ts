@@ -44,3 +44,48 @@ describe("dimanche et jour férié = tarif nuit toute la journée", () => {
   it("dimanche 20 km → 60 € (3 €/km)", () => expect(computePrice(20, sunday("12:00"), 0).total).toBe(60));
   it("férié 20 km → 60 € (3 €/km)", () => expect(computePrice(20, holiday("12:00"), 0).total).toBe(60));
 });
+
+describe("longs trajets : à partir de 50 km, 2,20 €/km sans tarif de nuit", () => {
+  const day = "2026-07-15T10:00";
+  const night = "2026-07-15T23:00";
+  const sunday = "2026-07-19T12:00";
+  const holiday = "2026-07-14T03:00";
+  it("49 km de jour → 107,80 € → 110 €", () => {
+    const p = computePrice(49, day, 0);
+    expect(p.ridePrice).toBe(107.8);
+    expect(p.total).toBe(110);
+  });
+  it("49 km de nuit → 147 € → 150 € (tarif de nuit conservé)", () => {
+    const p = computePrice(49, night, 0);
+    expect(p.ridePrice).toBe(147);
+    expect(p.total).toBe(150);
+  });
+  it("49,9 km de nuit reste au tarif de nuit", () => expect(computePrice(49.9, night, 0).total).toBe(150));
+  it("50 km de nuit → 110 € → 110 €", () => {
+    const p = computePrice(50, night, 0);
+    expect(p.ridePrice).toBe(110);
+    expect(p.total).toBe(110);
+  });
+  it("87 km de jour → 191,40 € → 195 €", () => {
+    const p = computePrice(87, day, 0);
+    expect(p.ridePrice).toBe(191.4);
+    expect(p.total).toBe(195);
+  });
+  it("120 km de nuit → 264 € → 265 €", () => {
+    const p = computePrice(120, night, 0);
+    expect(p.ridePrice).toBe(264);
+    expect(p.total).toBe(265);
+  });
+  it("même prix de jour, de nuit, le dimanche et un jour férié", () => {
+    for (const km of [50, 87, 120, 250.5]) {
+      const ref = computePrice(km, day, 0).total;
+      for (const dt of [night, sunday, holiday]) expect(computePrice(km, dt, 0).total).toBe(ref);
+    }
+  });
+  it("arrondi : 182 → 185, 185 → 185, 189 → 190, 190 → 190", () => {
+    expect(computePrice(82.7, night, 0).total).toBe(185); // 181,94 €
+    expect(computePrice(84, night, 0).total).toBe(185); // 184,80 €
+    expect(computePrice(86, night, 0).total).toBe(190); // 189,20 €
+    expect(computePrice(86.3, night, 0).total).toBe(190); // 189,86 €
+  });
+});
