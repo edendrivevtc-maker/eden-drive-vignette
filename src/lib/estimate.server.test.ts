@@ -4,17 +4,26 @@ import { computePrice, isNightRate } from "./estimate.server";
 // Mercredi 21/10/2026 (jour ouvré, non férié)
 const at = (hhmm: string) => `2026-10-21T${hhmm}`;
 
-describe("plage de nuit 19h–8h", () => {
-  it("18h59 jour", () => expect(isNightRate(at("18:59"))).toBe(false));
-  it("19h00 nuit", () => expect(isNightRate(at("19:00"))).toBe(true));
-  it("07h59 nuit", () => expect(isNightRate(at("07:59"))).toBe(true));
-  it("08h00 jour", () => expect(isNightRate(at("08:00"))).toBe(false));
+describe("plage de nuit 20h–6h, heure de Paris", () => {
+  it("19h59 jour", () => expect(isNightRate(at("19:59"))).toBe(false));
+  it("20h00 nuit", () => expect(isNightRate(at("20:00"))).toBe(true));
+  it("05h59 nuit", () => expect(isNightRate(at("05:59"))).toBe(true));
+  it("06h00 jour", () => expect(isNightRate(at("06:00"))).toBe(false));
+  it("07h59 jour", () => expect(isNightRate(at("07:59"))).toBe(false));
+});
+
+describe("exemples de prix pour 20 km, sans péage et avec 4 passagers", () => {
+  it("19h30 → 45 €", () => expect(computePrice(20, at("19:30"), 0, 4).total).toBe(45));
+  it("20h30 → 60 €", () => expect(computePrice(20, at("20:30"), 0, 4).total).toBe(60));
+  it("05h30 → 60 €", () => expect(computePrice(20, at("05:30"), 0, 4).total).toBe(60));
+  it("06h30 → 45 €", () => expect(computePrice(20, at("06:30"), 0, 4).total).toBe(45));
 });
 
 describe("minimum de course", () => {
   it("nuit : 5 km → 30 €", () => expect(computePrice(5, at("22:00"), 0).total).toBe(30));
-  it("nuit : 07h59 2 km → 30 €", () => expect(computePrice(2, at("07:59"), 0).total).toBe(30));
-  it("nuit : 20 km → 60 € (calcul conservé)", () => expect(computePrice(20, at("19:00"), 0).total).toBe(60));
+  it("nuit : 05h59 2 km → 30 €", () => expect(computePrice(2, at("05:59"), 0).total).toBe(30));
+  it("jour : 07h59 2 km → 20 €", () => expect(computePrice(2, at("07:59"), 0).total).toBe(20));
+  it("nuit : 20 km → 60 € (calcul conservé)", () => expect(computePrice(20, at("20:00"), 0).total).toBe(60));
   it("jour : 5 km → 20 €", () => expect(computePrice(5, at("08:00"), 0).total).toBe(20));
   it("jour 18h59 : 5 km → 20 €", () => expect(computePrice(5, at("18:59"), 0).total).toBe(20));
   it("nuit + 5 passagers : 5 km → 50 €", () => expect(computePrice(5, at("23:00"), 0, 5).total).toBe(50));
@@ -28,7 +37,7 @@ describe("minimum de jour selon la distance", () => {
   it("7 km → 25 €", () => expect(computePrice(7, day, 0).total).toBe(25));
   it("10 km → 25 €", () => expect(computePrice(10, day, 0).total).toBe(25));
   it("15 km → 35 € (calcul conservé)", () => expect(computePrice(15, day, 0).total).toBe(35));
-  it("nuit 10 km reste 30 €", () => expect(computePrice(10, at("19:00"), 0).total).toBe(30));
+  it("nuit 10 km reste 30 €", () => expect(computePrice(10, at("20:00"), 0).total).toBe(30));
 });
 
 describe("dimanche et jour férié = tarif nuit toute la journée", () => {

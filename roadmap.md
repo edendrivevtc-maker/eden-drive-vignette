@@ -18,6 +18,6 @@
 - [x] Liens prestations avant formulaire et dans les footers aéroport/gare/entreprise
 - [x] Vérifier le HTML SSR et les accordéons sans modifier réservation, tarifs, emails, sitemap ni API
 - [x] Correctifs estimation (autocomplétion serveur, messages de validation, e-mail non bloquant)
-- [x] Tarif nuit 19h–8h (constantes centralisées, tests 05:30/07:59/08:00/18:59/19:00)
+- [x] Tarif nuit 20h–6h (heure de Paris) : bornes et exemples de prix vérifiés, 46 tests réussis ; autres règles inchangées, aucune publication
 - [x] Photo Ford Mondeo Vignale (Carcassonne) ajoutée en tête de la page longs trajets : figure + figcaption, alt/title exacts, 1920x1072, eager + fetchpriority high, largeur 100% et coins arrondis ; rendu 1280 et 390 px vérifiés, 32 tests et build OK, aucune publication
 - [x] Légende sous la photo Carcassonne remplacée par « Découvrez la cité de Carcassonne au départ de Toulouse » ; alt, title, dimensions et chargement inchangés, rendu 1280 et 390 px vérifié, aucune publication

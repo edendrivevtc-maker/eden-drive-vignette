@@ -47,8 +47,8 @@ function isFrenchHoliday(year: number, month: number, day: number): boolean {
 }
 
 /** Tarif de nuit : de NIGHT_START_HOUR (inclus) à NIGHT_END_HOUR (exclu), heure de Paris. */
-export const NIGHT_START_HOUR = 19;
-export const NIGHT_END_HOUR = 8;
+export const NIGHT_START_HOUR = 20;
+export const NIGHT_END_HOUR = 6;
 
 // `datetime` est la valeur "AAAA-MM-JJTHH:MM" saisie par le client : c'est déjà l'heure
 // murale de Paris (prise en charge), donc indépendante de l'heure actuelle et du changement d'heure.
@@ -81,7 +81,7 @@ export function computePrice(
   const raw = distanceKm * rate;
   const paxCount = Number(pax);
   const paxSurcharge = Number.isFinite(paxCount) && paxCount > 4 ? 20 : 0;
-  // Minimum : 30 € au tarif nuit (19h–8h, dimanche et jour férié toute la journée) ;
+  // Minimum : 30 € au tarif nuit (20h–6h, dimanche et jour férié toute la journée) ;
   // en journée 20 € jusqu'à 5 km inclus, 25 € au-delà.
   const minimum = night ? 30 : distanceKm > 5 ? 25 : 20;
   const ridePrice = Math.max(minimum, Math.round(raw * 100) / 100) + paxSurcharge;
